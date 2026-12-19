@@ -15,6 +15,7 @@
       border-radius: 6px;
       overflow: hidden;
       border: 2px solid #cbd5e1;
+      background-color: #e2e8f0;
     }
 
     .map-container iframe {
@@ -67,13 +68,12 @@
           <a href="https://google.com" target="_blank" class="btn btn-secondary" style="padding: 10px 18px; font-size: 18px;">Get Directions</a>
         </div>
 
-        <!-- Responsive Google Map Embed -->
+        <!-- Reliable OpenStreetMap Embed centered on East Lynne, Pretoria -->
         <div class="map-container">
           <iframe 
-            title="Procsol Community Hub Map"
-            src="https://google.com" 
-            loading="lazy" 
-            referrerpolicy="no-referrer-when-downgrade">
+            title="Procsol Community Hub Location - 90 Stegmann Street, East Lynne, Pretoria"
+            src="https://openstreetmap.org" 
+            loading="lazy">
           </iframe>
         </div>
       </div>
@@ -121,6 +121,7 @@
         <a href="about.html">About Us</a>
         <a href="training.html">Skills Training (R495)</a>
         <a href="placement.html">Job Placement</a>
+        <a href="marketing.html">Community Marketing</a>
       </div>
       <div class="footer-box">
         <h3>Visit & Contact</h3>
@@ -133,6 +134,72 @@
     <div class="footer-bottom">© 2026 Procsol Community Hub. All Rights Reserved.</div>
   </footer>
 
-  <script src="script.js"></script>
+  
+      <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Set the full Map Embed URL safely so parameters never get stripped
+      const mapIframe = document.querySelector('.map-container iframe');
+      if (mapIframe) {
+        const bbox = [28.2740, -25.7190, 28.2910, -25.7100].join('%2C');
+        const marker = [-25.7145, 28.2825].join('%2C');
+        mapIframe.src = 'https://openstreetmap.org' + bbox + '&layer=mapnik&marker=' + marker;
+      }
+
+      // 2. Fix all WhatsApp & Google Maps links on the page
+      const waNumber = '27749288746';
+      document.querySelectorAll('.whatsapp-btn').forEach(btn => {
+        btn.href = 'https://wa.me' + waNumber;
+      });
+
+      document.querySelectorAll('a').forEach(link => {
+        if (link.textContent.trim() === 'Get Directions') {
+          link.href = 'https://google.com';
+        }
+      });
+
+      // 3. Toggle mobile hamburger menu open/closed
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const navLinks = document.getElementById('nav-links');
+      if (menuBtn && navLinks) {
+        menuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          navLinks.classList.toggle('active');
+        });
+      }
+
+      // 4. Make "Services ▾" toggle the dropdown on mobile screens
+      document.querySelectorAll('.navOptions > a').forEach(trigger => {
+        const dropdownBox = trigger.nextElementSibling;
+        if (dropdownBox && dropdownBox.classList.contains('box')) {
+          trigger.addEventListener('click', (e) => {
+            if (window.innerWidth <= 850) {
+              e.preventDefault();
+              dropdownBox.style.display = (dropdownBox.style.display === 'flex') ? 'none' : 'flex';
+            }
+          });
+        }
+      });
+
+      // 5. WhatsApp Enquiry Form handler
+      const enquiryForm = document.getElementById('procsol-form');
+      if (enquiryForm) {
+        enquiryForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const name = document.getElementById('fullName').value.trim();
+          const phone = document.getElementById('phoneNumber').value.trim();
+          const service = document.getElementById('serviceType').value;
+          const message = document.getElementById('details').value.trim();
+
+          const text = encodeURIComponent(
+            `Hello Procsol Community Hub,\n*Name:* ${name}\n*Phone:* ${phone}\n*Enquiry Type:* ${service}\n*Details:* ${message}`
+          );
+          window.open('https://wa.me' + waNumber + '?text=' + text, '_blank');
+        });
+      }
+    });
+  </script>
+
+  
+
 </body>
 </html>
