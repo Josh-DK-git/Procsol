@@ -4,9 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact & Apply | Procsol Community Hub</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="./css/style.css" />
   <style>
     .map-container {
@@ -60,19 +59,19 @@
       <div class="card-white">
         <h2 style="color: var(--navy-dark); margin-bottom: 18px;">Center Details & Map</h2>
         <p style="margin-bottom: 14px;"><strong>Physical Address:</strong><br>90 Stegmann Street, East Lynne, Pretoria</p>
-        <p style="margin-bottom: 14px;"><strong>Phone / WhatsApp:</strong><br><a href="tel:0749288746" style="color: var(--navy-dark);">074 928 8746 (Wickus)</a></p>
+        <p style="margin-bottom: 14px;"><strong>Phone / WhatsApp:</strong><br><a href="tel:+27749288746" style="color: var(--navy-dark);">074 928 8746 (Wickus)</a></p>
         <p style="margin-bottom: 20px;"><strong>Email:</strong><br><a href="mailto:progearsales966@gmail.com" style="color: var(--navy-dark);">progearsales966@gmail.com</a></p>
-        
+
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <a href="https://wa.me" target="_blank" class="whatsapp-btn" style="margin-top: 0;">Chat on WhatsApp</a>
-          <a href="https://google.com" target="_blank" class="btn btn-secondary" style="padding: 10px 18px; font-size: 18px;">Get Directions</a>
+          <a href="https://wa.me/27749288746" target="_blank" rel="noopener noreferrer" class="whatsapp-btn" style="margin-top: 0;">Chat on WhatsApp</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=90+Stegmann+Street,+East+Lynne,+Pretoria" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 10px 18px; font-size: 18px;">Get Directions</a>
         </div>
 
         <!-- Reliable OpenStreetMap Embed centered on East Lynne, Pretoria -->
         <div class="map-container">
-          <iframe 
+          <iframe
             title="Procsol Community Hub Location - 90 Stegmann Street, East Lynne, Pretoria"
-            src="https://openstreetmap.org" 
+            src="https://www.openstreetmap.org/export/embed.html?bbox=28.2740%2C-25.7190%2C28.2910%2C-25.7100&layer=mapnik&marker=-25.7145%2C28.2825"
             loading="lazy">
           </iframe>
         </div>
@@ -134,30 +133,11 @@
     <div class="footer-bottom">© 2026 Procsol Community Hub. All Rights Reserved.</div>
   </footer>
 
-  
-      <script>
+  <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // 1. Set the full Map Embed URL safely so parameters never get stripped
-      const mapIframe = document.querySelector('.map-container iframe');
-      if (mapIframe) {
-        const bbox = [28.2740, -25.7190, 28.2910, -25.7100].join('%2C');
-        const marker = [-25.7145, 28.2825].join('%2C');
-        mapIframe.src = 'https://openstreetmap.org' + bbox + '&layer=mapnik&marker=' + marker;
-      }
-
-      // 2. Fix all WhatsApp & Google Maps links on the page
       const waNumber = '27749288746';
-      document.querySelectorAll('.whatsapp-btn').forEach(btn => {
-        btn.href = 'https://wa.me' + waNumber;
-      });
 
-      document.querySelectorAll('a').forEach(link => {
-        if (link.textContent.trim() === 'Get Directions') {
-          link.href = 'https://google.com';
-        }
-      });
-
-      // 3. Toggle mobile hamburger menu open/closed
+      // 1. Toggle mobile hamburger menu open/closed
       const menuBtn = document.getElementById('mobile-menu-btn');
       const navLinks = document.getElementById('nav-links');
       if (menuBtn && navLinks) {
@@ -167,7 +147,7 @@
         });
       }
 
-      // 4. Make "Services ▾" toggle the dropdown on mobile screens
+      // 2. Make "Services ▾" toggle the dropdown on mobile screens
       document.querySelectorAll('.navOptions > a').forEach(trigger => {
         const dropdownBox = trigger.nextElementSibling;
         if (dropdownBox && dropdownBox.classList.contains('box')) {
@@ -180,7 +160,7 @@
         }
       });
 
-      // 5. WhatsApp Enquiry Form handler
+      // 3. WhatsApp Enquiry Form handler
       const enquiryForm = document.getElementById('procsol-form');
       if (enquiryForm) {
         enquiryForm.addEventListener('submit', function (e) {
@@ -193,13 +173,10 @@
           const text = encodeURIComponent(
             `Hello Procsol Community Hub,\n*Name:* ${name}\n*Phone:* ${phone}\n*Enquiry Type:* ${service}\n*Details:* ${message}`
           );
-          window.open('https://wa.me' + waNumber + '?text=' + text, '_blank');
+          window.open(`https://wa.me/${waNumber}?text=${text}`, '_blank', 'noopener,noreferrer');
         });
       }
     });
   </script>
-
-  
-
 </body>
 </html>
