@@ -1,61 +1,128 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Procsol Homepage</title>
-    <script defer src="./js/script.js"></script>
-    <link rel="stylesheet" href="./css/home.css">
-    <link rel="preconnect" href="https://googleapis.com">
-    <link href="https://googleapis.com/css2?family=Roboto+Condensed:wght@700&display=swap" rel="stylesheet">
-    </link>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Procsol Community Hub | Home</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css" />
+  <script defer src="./js/script.js"></script>
 </head>
-
 <body>
-    <nav>
-        <div class="logoDiv">
-            <img src="./img/logo.png" alt="Procsol Logo">
-            <p>PROCSOL</p>
-        </div>
-        <div class="navOptions">
-            <a class="a" href="" target="_self" nonreferrer><p>Menu</p><img src="./img/menu_iconW.png.png" height="80" width="80" alt="Menu"></a>
-            <ul class="box">
-                <li><a href="" target="_self" nonreferrer>Job Application</a></li>
-                <li><a href="" target="_self" nonreferrer>Learn More</a></li>
-                <li><a href="" target="_self" nonreferrer>Office</a></li>
-                <li><a href="" target="_self" nonreferrer>Contact</a></li>
-                
-            </ul>
-        </div>
-    </nav>
-    <main>
-        <!-- <div class="image"> -->
-            <div class="background">
-                <div class="welcome">    
-                    <h1>Welcome to Procsol Community Hub</h1>
-                    <p class="subText1">
-                        <em>
-                            Empowering East Lynne and surrounding 
-                            Pretoria communities with practical skills training, 
-                            direct job placement, and grassroots business solutions.
-                        </em>
-                    </p>
-                    <p class="subText2">
-                            Whether you are looking to build your CV, land a permanent job,
-                            or grow your local brand, we connect people with real 
-                            opportunities—without financial barriers.
-                    </p>
-                </div>
-                <div class="imgDiv">
-                    <img src="./img/image2.jpg" height="100%" width="100%" alt="image"> 
-                </div>
-            </div>
-        <!-- </div> -->
-    </main>
-    <footer>
 
-    </footer>
+  <nav>
+    <a href="index.html" class="logoDiv">
+      <img src="logo.png" alt="Procsol Logo" onerror="this.style.display='none'">
+      <span>PROCSOL</span>
+    </a>
+    <button class="menu-toggle" id="mobile-menu-btn" aria-label="Open Menu">☰</button>
+    <div class="nav-links" id="nav-links">
+      <div class="navOptions active-page"><a href="index.html">Home</a></div>
+      <div class="navOptions"><a href="about.html">About Us</a></div>
+      <div class="navOptions">
+        <a href="training.html">Services ▾</a>
+        <div class="box">
+          <a href="training.html">Basic Skills Training (R495)</a>
+          <a href="placement.html">Job Placement & Recruitment</a>
+          <a href="marketing.html">Community Marketing</a>
+        </div>
+      </div>
+      <div class="navOptions"><a href="contact.html">Contact</a></div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Empowering Communities, Building Futures</h1>
+      <p>Procsol Community Hub connects East Lynne and Pretoria job seekers with practical skills training, permanent job placements, and grassroots business solutions—with <strong>zero upfront registration fees</strong>.</p>
+      <div class="hero-buttons">
+        <a href="training.html" class="btn btn-primary">Explore R495 Courses</a>
+        <a href="placement.html" class="btn btn-secondary">Apply for Placement</a>
+      </div>
+    </div>
+    <div class="hero-banner-wrap">
+      <img src="./img/image1.jpg" alt="Procsol Community Workers Silhouette">
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title">What We Do</h2>
+    <p class="section-subtitle">Practical training, career placement, and grassroots business outreach under one roof in East Lynne, Pretoria.</p>
+
+    <div class="grid-3">
+      <div class="service-card">
+        <div class="service-header">
+          <h3>1. Basic Skills Training</h3>
+          <span class="service-badge">R495 Per Course</span>
+        </div>
+        <div class="service-body">
+          <ul>
+            <li><strong>Care & Wellness:</strong> Elderly care, frail care & ECD.</li>
+            <li><strong>Hospitality & Home:</strong> Housekeeping, culinary basics & cleaning.</li>
+            <li><strong>Office & Support:</strong> Admin, computer literacy & client service.</li>
+          </ul>
+          <a href="training.html" class="btn btn-primary" style="text-align:center;">View All Courses</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-header">
+          <h3>2. Job Placement</h3>
+          <span class="service-badge">Zero Upfront Fees</span>
+        </div>
+        <div class="service-body">
+          <ul>
+            <li><strong>Trade & Technical:</strong> Welders, boilermakers & electricians.</li>
+            <li><strong>Service & Care:</strong> Security officers, caregivers & domestic staff.</li>
+            <li><strong>Commercial & Admin:</strong> Office admins, sales & marketers.</li>
+          </ul>
+          <a href="placement.html" class="btn btn-primary" style="text-align:center;">How Placement Works</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-header">
+          <h3>3. Community Marketing</h3>
+          <span class="service-badge">Business Solutions</span>
+        </div>
+        <div class="service-body">
+          <ul>
+            <li><strong>Street Activations:</strong> Door-to-door & township outreach.</li>
+            <li><strong>Pamphlet Drops:</strong> Targeted local neighborhood distribution.</li>
+            <li><strong>Events & Launches:</strong> Product launches & live displays.</li>
+          </ul>
+          <a href="marketing.html" class="btn btn-primary" style="text-align:center;">Promote Your Brand</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-box">
+        <h3>Procsol Community Hub</h3>
+        <p>Uplifting East Lynne and Pretoria communities through accessible skills training, job placement, and local marketing.</p>
+      </div>
+      <div class="footer-box">
+        <h3>Quick Links</h3>
+        <a href="about.html">About Us & Why Choose Us</a>
+        <a href="training.html">Skills Training (R495)</a>
+        <a href="placement.html">Job Placement</a>
+        <a href="marketing.html">Community Marketing</a>
+      </div>
+      <div class="footer-box">
+        <h3>Visit & Contact</h3>
+        <p>90 Stegmann Street, East Lynne, Pretoria</p>
+        <a href="tel:0749288746">Phone: 074 928 8746 (Wickus)</a>
+        <a href="mailto:progearsales966@gmail.com">progearsales966@gmail.com</a>
+        <a href="https://wa.me" target="_blank" class="whatsapp-btn">Chat on WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Procsol Community Hub. All Rights Reserved.</div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
-
 </html>
